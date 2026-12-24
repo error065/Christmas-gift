@@ -4,8 +4,8 @@ const CONFIG = {
   foto: "1.jpg",
   // Simpan lagumu di folder "musik".
   musik: "lagu.mp3",
-  penerima: "Julian",
-  pengirim: "Royyan",
+  penerima: "Kamu",
+  pengirim: "Santa",
   ucapan: "Selamat Hari Natal",
   pesan: "Semoga Natal ini membuatmu menjadi lebih baik untuk tahun depan",
 };
