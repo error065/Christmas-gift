@@ -1,0 +1,55 @@
+/* Warna dan gaya dasar, dipakai di semua halaman */
+:root {
+  --malam: #10261f;
+  --gading: #efe9dc;
+  --merah: #8e2430;
+  --merah-tua: #6d1a24;
+  --hijau: #2f7a55;
+  --emas: #c2a66b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background: var(--malam);
+  color: var(--gading);
+  font: 400 1rem/1.6 Karla, sans-serif;
+  text-align: center;
+}
+
+h1 {
+  font: 600 clamp(2rem, 8vw, 3.5rem)/1.15 "Cormorant Garamond", serif;
+}
+
+.layar {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 1.5rem;
+  z-index: 10;
+}
+
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--emas); outline-offset: 4px; }
+
+.tombol {
+  padding: .7rem 1.8rem;
+  border: 1px solid var(--emas);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--gading);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

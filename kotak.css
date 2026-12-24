@@ -1,0 +1,47 @@
+/* Halaman 1: kotak kado di atas meja (tampak depan) */
+.adegan { display: block; width: min(80vw, 340px); border: 0; background: none; }
+.kotak, .badan, .tutup, .meja { display: block; position: relative; }
+.kotak { width: 62%; margin: 0 auto; }
+
+/* Pita vertikal hijau */
+.badan { height: 150px; background: var(--merah-tua); }
+.badan::after, .tutup::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 14px);
+  background: var(--hijau);
+}
+
+.tutup {
+  position: absolute;
+  top: -36px;
+  left: -5%;
+  width: 110%;
+  height: 40px;
+  background: var(--merah);
+  box-shadow: 0 6px 10px #0005;
+  transition: transform .7s cubic-bezier(.3, 1.4, .5, 1), opacity .7s;
+}
+
+/* Simpul pita: dua lingkaran lonjong */
+.simpul::before, .simpul::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  width: 46px;
+  height: 30px;
+  border: 9px solid var(--hijau);
+  border-radius: 50%;
+}
+.simpul::before { right: 50%; transform: rotate(20deg); }
+.simpul::after { left: 50%; transform: rotate(-20deg); }
+
+.meja {
+  height: 14px;
+  background: #7a5a3c;
+  border-bottom: 6px solid #5b412b;
+}
+
+.adegan:hover .tutup { transform: translateY(-5px); }
+.adegan.terbuka .tutup { transform: translateY(-110px) rotate(-14deg); opacity: 0; }

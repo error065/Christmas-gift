@@ -1,0 +1,84 @@
+/* Halaman 2: isi kado dilihat dari atas, lalu ucapan */
+.panggung { position: relative; width: min(88vw, 480px, 68dvh); aspect-ratio: 1; }
+
+.dasar, .tutup-atas { position: absolute; inset: 0; }
+.dasar {
+  background: #3d0f16;
+  border: 14px solid var(--merah);
+  box-shadow: 0 24px 50px #0008;
+}
+
+/* Tutup: pita hijau menyilang, bergeser pergi saat dibuka */
+.tutup-atas {
+  z-index: 100;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 45%, var(--hijau) 0 55%, transparent 0),
+    linear-gradient(transparent 45%, var(--hijau) 0 55%, transparent 0),
+    var(--merah);
+  box-shadow: 0 10px 30px #0009;
+  transition: transform 1s ease-in-out, opacity 1s;
+}
+.terbuka .tutup-atas { transform: translate(70%, -60%) rotate(28deg) scale(1.15); opacity: 0; }
+
+.album { position: absolute; inset: 6%; }
+
+.foto {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 94%;
+  padding: 10px 10px 34px;
+  background: var(--gading);
+  color: var(--malam);
+  box-shadow: 0 6px 16px #0007;
+  translate: -50% -50%;
+  transform: scale(.2);
+  opacity: 0;
+  transition: transform .9s cubic-bezier(.2, 1.4, .4, 1) .6s, opacity .4s .6s;
+}
+.foto img, .foto span { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.foto span { display: grid; place-items: center; background: #cfc8b8; }
+.terbuka .foto { transform: rotate(-2deg) scale(1); opacity: 1; }
+
+/* Ucapan Natal */
+.ucapan {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: radial-gradient(circle at 50% 30%, #234a3c, var(--malam) 70%);
+}
+.ucapan > :not(.salju) { position: relative; animation: kejut .8s cubic-bezier(.2, 1.7, .4, 1) both; }
+
+/* Hiasan pita kado di atas tulisan */
+.pita { width: 120px; height: 56px; }
+.pita::before, .pita::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 60px;
+  height: 36px;
+  border: 8px solid var(--merah);
+  border-radius: 50%;
+}
+.pita::before { left: 0; transform: rotate(20deg); }
+.pita::after { right: 0; transform: rotate(-20deg); }
+
+.salju i {
+  position: absolute;
+  top: -10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff9;
+  animation: jatuh linear infinite;
+}
+
+@keyframes kejut { from { transform: scale(0); opacity: 0; } }
+@keyframes jatuh { to { transform: translateY(105dvh); } }

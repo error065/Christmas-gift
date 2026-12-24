@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ada kado untukmu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="kotak.css">
+  <link rel="stylesheet" href="hadiah.css">
+</head>
+<body>
+  <main class="layar" id="depan">
+    <h1>Untuk <span id="penerima"></span></h1>
+
+    <button class="adegan" id="kado" aria-label="Buka kado">
+      <span class="kotak">
+        <span class="badan"></span>
+        <span class="tutup"><span class="simpul"></span></span>
+      </span>
+      <span class="meja"></span>
+    </button>
+
+    <p>Ketuk kadonya untuk membuka.</p>
+  </main>
+
+  <main class="layar" id="isi" hidden>
+    <div class="panggung" id="panggung">
+      <div class="dasar"></div>
+      <div class="album" id="album"></div>
+      <div class="tutup-atas"></div>
+    </div>
+    <button class="tombol" id="tutup" hidden>Tutup kado</button>
+  </main>
+
+  <section class="ucapan" id="ucapan" hidden>
+    <div class="salju" id="salju"></div>
+    <div class="pita" aria-hidden="true"></div>
+    <h1 id="judul"></h1>
+    <p id="pesan"></p>
+    <p id="pengirim"></p>
+    <button class="tombol" id="ulang">Buka lagi</button>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="musik.js"></script>
+  <script src="hadiah.js"></script>
+  <script src="kotak.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isi kadomu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="hadiah.css">
+</head>
+<body>
+  <main class="layar" id="isi">
+    <div class="panggung" id="panggung">
+      <div class="dasar"></div>
+      <div class="album" id="album"></div>
+      <div class="tutup-atas"></div>
+    </div>
+    <button class="tombol" id="buka" hidden>Buka tutupnya</button>
+    <button class="tombol" id="tutup" hidden>Tutup kado</button>
+  </main>
+
+  <section class="ucapan" id="ucapan" hidden>
+    <div class="salju" id="salju"></div>
+    <div class="pita" aria-hidden="true"></div>
+    <h1 id="judul"></h1>
+    <p id="pesan"></p>
+    <p id="pengirim"></p>
+    <button class="tombol" id="ulang">Buka lagi</button>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="hadiah.js"></script>
+</body>
+</html>
